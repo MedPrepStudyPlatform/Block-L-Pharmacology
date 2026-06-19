@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · Block-L · Pharmacology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5fafd;
+            color: #15304c;
+            line-height: 1.5;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #f5fafd;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .main-header {
+            background: #0a2c48;
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            box-shadow: 0 12px 28px -10px rgba(10, 44, 72, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-wrapper {
+            background: white;
+            padding: 8px 28px;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1ecbe1;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .pill-nav {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(30, 203, 225, 0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill-nav span {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .pill-nav i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        /* ========== SCORE PANEL - DARK BLUE & CYAN THEME ========== */
+        .score-panel {
+            background: #0a2c48;
+            border-radius: 60px;
+            padding: 16px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 18px -6px rgba(10, 44, 72, 0.5);
+            border: 1px solid #1ecbe1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-panel.hidden-panel {
+            display: none;
+        }
+
+        .score-title {
+            font-family: 'Outfit', sans-serif;
+            color: #1ecbe1;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .score-title i {
+            color: #1ecbe1;
+        }
+
+        .score-value {
+            background: #1ecbe1;
+            color: #0a2c48;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ========== PROGRESS BAR - DARK BLUE & CYAN THEME ========== */
+        .progress-bar {
+            background: #0a2c48;
+            border-radius: 40px;
+            padding: 12px 20px;
+            border: 1px solid #1ecbe1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .progress-text i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        .progress-fill {
+            height: 10px;
+            background: #1ecbe1;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 4px #1ecbe1;
+        }
+
+        .progress-bg {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            height: 10px;
+            min-width: 100px;
+        }
+
+        #scorePreview {
+            color: #1ecbe1;
+            font-weight: 600;
+        }
+
+        /* ========== MCQ CARD STYLES ========== */
+        .mcq-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 25px;
+            border: 1px solid #cde1f0;
+            box-shadow: 0 6px 14px -6px #aac9e2;
+            transition: all 0.2s ease;
+        }
+
+        .mcq-card:hover {
+            box-shadow: 0 10px 20px -8px #aac9e2;
+        }
+
+        .mcq-card.correct-ans {
+            border-left: 8px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .mcq-card.wrong-ans {
+            border-left: 8px solid #f44336;
+            background: #fff3f5;
+        }
+
+        .mcq-card.unanswered-ans {
+            border-left: 8px solid #ff9800;
+            background: #fff8e7;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: #0a2c48;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #1a3a5a;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .option {
+            background: #f1f9ff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #c3dcf2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .option:hover {
+            background: #d7ecfd;
+            border-color: #1ecbe1;
+            transform: translateX(3px);
+        }
+
+        .option.selected {
+            background: #1ecbe1;
+            color: #0a2c48;
+            border-color: #0a2c48;
+            font-weight: 600;
+        }
+
+        .option.correct-option {
+            background: #10b981;
+            color: white;
+            border-color: #0e6e4a;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .option.wrong-option {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #f4f9ff;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border-left: 5px solid #0a2c48;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #0a2c48;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 50px;
+        }
+
+        .primary-btn {
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            background: #0a2c48;
+            color: white;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .primary-btn:hover {
+            background: #1ecbe1;
+            color: #0a2c48;
+            transform: scale(1.02);
+        }
+
+        .primary-btn.disabled-btn,
+        .primary-btn:disabled {
+            background: #9aaebf;
+            color: #f0f4f8;
+            cursor: not-allowed;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .footer {
+            background: #0a2c48;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-top: 4px solid #1ecbe1;
+            margin-top: 20px;
+        }
+
+        .footer i {
+            color: #1ecbe1;
+        }
+
+        .footer p {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .header-inner { padding: 0 15px; flex-direction: column; text-align: center; }
+            .logo-wrapper { padding: 6px 20px; }
+            .logo-img { height: 50px; }
+            .pill-nav { padding: 5px 12px; gap: 6px; }
+            .pill-nav span { font-size: 0.75rem; }
+            .score-panel { padding: 14px 18px; flex-direction: column; text-align: center; border-radius: 30px; }
+            .score-title { font-size: 1rem; justify-content: center; }
+            .score-value { font-size: 1rem; padding: 5px 16px; }
+            .options { gap: 10px; }
+            .option { padding: 10px 16px; font-size: 0.85rem; }
+            .question-text { font-size: 0.95rem; }
+            .mcq-card { padding: 18px; }
+            .primary-btn { padding: 12px 28px; font-size: 0.9rem; }
+            .progress-bar { flex-direction: column; text-align: center; }
+            .progress-bg { width: 100%; min-width: auto; }
+            .footer { padding: 16px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .header-inner { padding: 0 12px; }
+            .logo-wrapper { padding: 5px 16px; }
+            .logo-img { height: 42px; }
+            .mcq-card { padding: 15px; border-radius: 20px; }
+            .question-text { font-size: 0.9rem; }
+            .option { padding: 8px 14px; font-size: 0.8rem; }
+            .explanation-box { padding: 12px 15px; font-size: 0.85rem; }
+            .score-value { font-size: 0.9rem; }
+            .footer { padding: 14px 16px; }
+            .footer i { font-size: 1.2rem; }
+            .footer div:first-child { margin-bottom: 8px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="MedPrep Logo" class="logo-img">
+        </div>
+        <div class="pill-nav">
+            <span><i class="fas fa-file-alt"></i>Block-L</span>
+            <span><i class="fas fa-stethoscope"></i>Pharmacology</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="scorePanelContainer" class="score-panel hidden-panel"></div>
+
+    <div class="progress-sticky">
+        <div class="progress-bar">
+            <span class="progress-text"><i class="fas fa-check-circle"></i> <span id="progressText">0/0 Answered</span></span>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="scorePreview"></span>
+        </div>
+    </div>
+
+    <div id="mcqContent"></div>
+</div>
+
+<footer class="footer">
+    <div style="margin-bottom: 8px;">
+        <i class="fas fa-user-md" style="font-size: 1.5rem; color: #1ecbe1;"></i>
+    </div>
+    <p style="font-weight: 700; margin: 0; font-size: 0.85rem;">© MedPrep · All Rights Reserved.</p>
+</footer>
+
+<script>
+    // ============================================================
+    // PASTE ALL YOUR PHARMACOLOGY QUESTIONS HERE
+    // ============================================================
+
+   
+        
+		
+		
+		
+		
+		
+		
+	const questions = [
+    // ============================================================
+    // SCENARIO-BASED QUESTIONS (1, 2, 4, 5, 6, 9, 13, 14, 19, 20)
+    // ============================================================
+
+    // Q1 - Scenario (Correct: A)
+    {
+        "id": 1,
+        "question": "A 35-year-old woman with acromegaly is started on octreotide therapy. She reports significant improvement in her symptoms after 3 months. Which of the following is the primary mechanism of action of octreotide in the treatment of acromegaly?",
+        "options": [
+            "Inhibition of growth hormone secretion from pituitary somatotroph cells",
+            "Blockade of growth hormone receptors at the target tissues",
+            "Inhibition of somatostatin release from the hypothalamus",
+            "Stimulation of dopamine receptors to reduce prolactin secretion",
+            "Inhibition of IGF-1 production in the liver"
+        ],
+        "correct": 0,
+        "explanation": "Octreotide is a somatostatin analog that binds to somatostatin receptors (SSTR2 and SSTR5) on pituitary somatotroph cells, inhibiting GH secretion. It is the first-line medical therapy for acromegaly."
+    },
+
+    // Q2 - Scenario (Correct: D)
+    {
+        "id": 2,
+        "question": "A 28-year-old woman with hyperprolactinemia and a pituitary microadenoma is started on bromocriptine therapy. She returns after 6 weeks with persistent amenorrhea and galactorrhea. Which of the following best explains the mechanism of action of bromocriptine in treating hyperprolactinemia?",
+        "options": [
+            "Inhibition of prolactin secretion by blocking dopamine receptors",
+            "Stimulation of prolactin release from the pituitary",
+            "Inhibition of estrogen production in the ovaries",
+            "Stimulation of dopamine receptors on lactotroph cells to inhibit prolactin secretion",
+            "Inhibition of TRH-mediated prolactin release"
+        ],
+        "correct": 3,
+        "explanation": "Bromocriptine is a dopamine agonist that stimulates D2 receptors on lactotroph cells, inhibiting prolactin secretion. It is the drug of choice for prolactinomas and typically reduces tumor size and restores menses."
+    },
+
+    // Q3 - Theory (Correct: D)
+    {
+        "id": 3,
+        "question": "Which of the following is the mechanism of action of growth hormone antagonists used in the treatment of acromegaly?",
+        "options": [
+            "Inhibition of GH secretion from the pituitary",
+            "Stimulation of somatostatin release from the hypothalamus",
+            "Blockade of GH receptors on target tissues",
+            "Competitive inhibition of GH at the receptor level",
+            "Inhibition of IGF-1 synthesis in the liver"
+        ],
+        "correct": 3,
+        "explanation": "Pegvisomant is a GH receptor antagonist that competitively inhibits GH binding at the receptor level. It blocks GH action peripherally, reducing IGF-1 levels without affecting GH secretion."
+    },
+
+    // Q4 - Scenario (Correct: A)
+    {
+        "id": 4,
+        "question": "A 55-year-old man with Graves' disease is started on methimazole. After 4 weeks of therapy, he develops fever, sore throat, and malaise. Complete blood count reveals agranulocytosis. Which of the following is the most appropriate immediate management for this patient?",
+        "options": [
+            "Discontinue methimazole immediately and start broad-spectrum antibiotics",
+            "Continue methimazole and add granulocyte colony-stimulating factor",
+            "Switch to propylthiouracil and monitor CBC weekly",
+            "Add prednisone to counteract the immune reaction",
+            "Continue methimazole and treat the infection symptomatically"
+        ],
+        "correct": 0,
+        "explanation": "Agranulocytosis is a serious adverse effect of methimazole and propylthiouracil. The drug must be discontinued immediately, and broad-spectrum antibiotics should be started to prevent life-threatening infections."
+    },
+
+    // Q5 - Scenario (Correct: D)
+    {
+        "id": 5,
+        "question": "A 62-year-old woman with type 2 diabetes mellitus is started on metformin therapy. She returns after 2 weeks complaining of nausea, diarrhea, and abdominal discomfort. Which of the following is the most appropriate next step in managing her gastrointestinal side effects?",
+        "options": [
+            "Switch to insulin therapy immediately",
+            "Add an antiemetic medication",
+            "Discontinue metformin and start a sulfonylurea",
+            "Start with a low dose and titrate slowly, taking metformin with meals",
+            "Switch to metformin extended-release formulation"
+        ],
+        "correct": 3,
+        "explanation": "Gastrointestinal side effects of metformin are dose-dependent and can be minimized by starting with a low dose and gradually titrating upward. Taking metformin with meals also reduces GI symptoms."
+    },
+
+    // Q6 - Scenario (Correct: A)
+    {
+        "id": 6,
+        "question": "A 45-year-old woman with Cushing syndrome is started on ketoconazole therapy. After 2 months, she develops nausea, abdominal pain, and dark urine. Liver function tests show elevated transaminases. Which of the following is the mechanism of action of ketoconazole in treating hypercortisolism?",
+        "options": [
+            "Inhibition of adrenal steroidogenesis by blocking cytochrome P450 enzymes",
+            "Inhibition of ACTH secretion from the pituitary gland",
+            "Blockade of cortisol receptors at target tissues",
+            "Inhibition of CRH release from the hypothalamus",
+            "Stimulation of cortisol metabolism in the liver"
+        ],
+        "correct": 0,
+        "explanation": "Ketoconazole inhibits adrenal and gonadal steroidogenesis by blocking several cytochrome P450 enzymes, including 11β-hydroxylase and 17α-hydroxylase. It is used in Cushing syndrome but carries a risk of hepatotoxicity."
+    },
+
+    // Q7 - Theory (Correct: D)
+    {
+        "id": 7,
+        "question": "Which of the following is the mechanism of action of spironolactone in the treatment of primary hyperaldosteronism?",
+        "options": [
+            "Inhibition of aldosterone synthesis",
+            "Blockade of angiotensin-converting enzyme",
+            "Inhibition of sodium reabsorption in the proximal tubule",
+            "Competitive antagonism of aldosterone receptors in the distal tubule",
+            "Inhibition of renin release from the juxtaglomerular apparatus"
+        ],
+        "correct": 3,
+        "explanation": "Spironolactone is a competitive aldosterone receptor antagonist that blocks aldosterone action in the distal convoluted tubule, reducing sodium reabsorption and potassium excretion. It is effective in primary hyperaldosteronism."
+    },
+
+    // Q8 - Theory (Correct: A)
+    {
+        "id": 8,
+        "question": "Which of the following best describes the mechanism of action of radioactive iodine (131I) in the treatment of hyperthyroidism?",
+        "options": [
+            "Destruction of thyroid follicular cells through beta particle emission",
+            "Inhibition of thyroid peroxidase enzyme",
+            "Blockade of TSH receptors on thyroid cells",
+            "Reduction of iodine uptake by thyroid cells",
+            "Inhibition of thyroglobulin synthesis"
+        ],
+        "correct": 0,
+        "explanation": "Radioactive iodine (131I) is selectively taken up by thyroid follicular cells and emits beta particles that destroy the cells. It is a definitive treatment for hyperthyroidism, especially in Graves' disease."
+    },
+
+    // Q9 - Scenario (Correct: C)
+    {
+        "id": 9,
+        "question": "A 50-year-old man with type 2 diabetes mellitus is started on pioglitazone therapy. After 6 months, he develops pedal edema and weight gain. Which of the following best explains the mechanism of action of pioglitazone and its adverse effects?",
+        "options": [
+            "Increased insulin secretion from pancreatic beta cells",
+            "Stimulation of glucose uptake in muscle via GLUT-4 translocation",
+            "Activation of PPAR-gamma receptors leading to increased insulin sensitivity",
+            "Inhibition of hepatic gluconeogenesis",
+            "Delayed carbohydrate absorption in the intestine"
+        ],
+        "correct": 2,
+        "explanation": "Pioglitazone is a thiazolidinedione that activates PPAR-gamma receptors, increasing insulin sensitivity in adipose tissue, muscle, and liver. Fluid retention leading to edema and weight gain is a common adverse effect."
+    },
+
+    // Q10 - Theory (Correct: C)
+    {
+        "id": 10,
+        "question": "What is the mechanism of action of metformin in the treatment of type 2 diabetes mellitus?",
+        "options": [
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Inhibition of gluconeogenesis and stimulation of glycolysis",
+            "Activation of AMP-activated protein kinase (AMPK)",
+            "Stimulation of glucose uptake in peripheral tissues",
+            "Delayed absorption of carbohydrates in the small intestine"
+        ],
+        "correct": 2,
+        "explanation": "Metformin activates AMP-activated protein kinase (AMPK), which inhibits hepatic gluconeogenesis, increases peripheral insulin sensitivity, and enhances glucose uptake in muscle. It does not stimulate insulin secretion."
+    },
+
+    // Q11 - Theory (Correct: E)
+    {
+        "id": 11,
+        "question": "Which of the following is the mechanism of action of desmopressin in the treatment of central diabetes insipidus?",
+        "options": [
+            "Stimulation of vasopressin release from the posterior pituitary",
+            "Inhibition of vasopressinase enzyme",
+            "Stimulation of ADH receptors in the collecting ducts",
+            "Activation of V2 receptors in the renal collecting ducts",
+            "Agonist action at V2 receptors with antidiuretic effect"
+        ],
+        "correct": 4,
+        "explanation": "Desmopressin is a synthetic analog of vasopressin that acts as a V2 receptor agonist in the renal collecting ducts, increasing water reabsorption and concentrating urine. It is used in central diabetes insipidus."
+    },
+
+    // Q12 - Theory (Correct: B)
+    {
+        "id": 12,
+        "question": "Which of the following is the mechanism of action of Lugol's solution (iodine) in the preoperative management of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone synthesis",
+            "Inhibition of thyroid hormone release and reduction of thyroid vascularity",
+            "Destruction of thyroid follicular cells",
+            "Blockade of TSH receptors",
+            "Inhibition of thyroid peroxidase enzyme"
+        ],
+        "correct": 1,
+        "explanation": "Lugol's solution inhibits the release of preformed thyroid hormone and reduces vascularity of the thyroid gland. It is used preoperatively to decrease the risk of thyroid storm during thyroid surgery."
+    },
+
+    // Q13 - Scenario (Correct: E)
+    {
+        "id": 13,
+        "question": "A 30-year-old man with type 1 diabetes mellitus is brought to the emergency department with nausea, vomiting, and abdominal pain. His blood glucose is 600 mg/dL, pH is 7.1, and serum ketones are positive. He is started on an insulin infusion. Which of the following best explains the mechanism of action of insulin in the management of diabetic ketoacidosis?",
+        "options": [
+            "Inhibition of hepatic glucose production only",
+            "Stimulation of glycogenolysis in the liver",
+            "Blockade of ketone body formation",
+            "Inhibition of lipolysis and stimulation of glucose uptake",
+            "Inhibition of lipolysis, stimulation of glucose uptake, and suppression of ketogenesis"
+        ],
+        "correct": 4,
+        "explanation": "Insulin inhibits lipolysis, reduces ketone body formation, stimulates glucose uptake in peripheral tissues, and suppresses hepatic gluconeogenesis. These actions reverse the metabolic abnormalities in DKA."
+    },
+
+    // Q14 - Scenario (Correct: C)
+    {
+        "id": 14,
+        "question": "A 55-year-old woman with type 2 diabetes mellitus is started on glipizide therapy. She reports hypoglycemic episodes occurring 2-3 hours after meals. Which of the following best explains the mechanism of action of glipizide and its risk of hypoglycemia?",
+        "options": [
+            "Delayed carbohydrate absorption in the intestine",
+            "Reduced hepatic glucose production",
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Increased peripheral insulin sensitivity",
+            "Inhibition of glucagon secretion"
+        ],
+        "correct": 2,
+        "explanation": "Glipizide is a sulfonylurea that stimulates insulin secretion from pancreatic beta cells by blocking ATP-sensitive potassium channels. This mechanism can cause hypoglycemia, especially in elderly patients or with missed meals."
+    },
+
+    // Q15 - Theory (Correct: B)
+    {
+        "id": 15,
+        "question": "Which of the following describes the mechanism of action of β-blockers in the management of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone synthesis",
+            "Blockade of peripheral β-adrenergic receptors to control symptoms",
+            "Inhibition of T4 to T3 conversion",
+            "Reduction of TSH secretion from the pituitary",
+            "Stimulation of thyroid hormone metabolism"
+        ],
+        "correct": 1,
+        "explanation": "β-blockers such as propranolol block peripheral β-adrenergic receptors, controlling symptoms of hyperthyroidism such as tachycardia, tremors, and anxiety. They do not affect thyroid hormone levels but provide symptomatic relief."
+    },
+
+    // Q16 - Theory (Correct: B)
+    {
+        "id": 16,
+        "question": "What is the mechanism of action of thioamide drugs (propylthiouracil and methimazole) in the treatment of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone release",
+            "Inhibition of thyroid peroxidase enzyme and iodination of thyroglobulin",
+            "Destruction of thyroid follicular cells",
+            "Blockade of TSH receptors",
+            "Inhibition of iodine uptake by the thyroid"
+        ],
+        "correct": 1,
+        "explanation": "Thioamides inhibit thyroid peroxidase, preventing the iodination of thyroglobulin and the coupling of iodotyrosines to form T4 and T3. Propylthiouracil also inhibits peripheral conversion of T4 to T3."
+    },
+
+    // Q17 - Theory (Correct: B)
+    {
+        "id": 17,
+        "question": "Which of the following best describes the mechanism of action of glucagon in the treatment of hypoglycemia?",
+        "options": [
+            "Stimulation of insulin release",
+            "Activation of hepatic glycogenolysis and gluconeogenesis",
+            "Inhibition of glycogen phosphorylase",
+            "Stimulation of glucose uptake in peripheral tissues",
+            "Inhibition of glucagon receptors"
+        ],
+        "correct": 1,
+        "explanation": "Glucagon activates hepatic glycogenolysis through cAMP-mediated pathways, releasing glucose from the liver. It is used as emergency treatment for severe hypoglycemia in unconscious patients."
+    },
+
+    // Q18 - Theory (Correct: E)
+    {
+        "id": 18,
+        "question": "Which of the following is the mechanism of action of α-glucosidase inhibitors (acarbose) in the treatment of type 2 diabetes mellitus?",
+        "options": [
+            "Stimulation of insulin secretion",
+            "Inhibition of hepatic gluconeogenesis",
+            "Activation of PPAR-gamma receptors",
+            "Stimulation of glucose uptake in muscles",
+            "Delayed carbohydrate absorption by inhibiting intestinal α-glucosidase enzymes"
+        ],
+        "correct": 4,
+        "explanation": "α-glucosidase inhibitors such as acarbose delay carbohydrate absorption by competitively inhibiting intestinal α-glucosidase enzymes. This reduces postprandial glucose spikes without causing hypoglycemia."
+    },
+
+    // Q19 - Scenario (Correct: C)
+    {
+        "id": 19,
+        "question": "A 40-year-old woman with hypothyroidism is started on levothyroxine therapy. After 6 weeks, she continues to have fatigue and cold intolerance. Laboratory studies show elevated TSH and low free T4. Which of the following best explains the need for adjusting levothyroxine dose based on TSH monitoring?",
+        "options": [
+            "Levothyroxine has a short half-life and requires frequent dosing",
+            "Levothyroxine is metabolized rapidly in the liver",
+            "TSH is the most sensitive marker for monitoring thyroid hormone replacement adequacy",
+            "Levothyroxine absorption varies significantly with food intake",
+            "Free T4 levels fluctuate throughout the day"
+        ],
+        "correct": 2,
+        "explanation": "TSH is the most sensitive marker for monitoring levothyroxine replacement therapy. The goal is to maintain TSH within the normal range. Persistent elevated TSH indicates inadequate replacement and requires dose adjustment."
+    },
+
+    // Q20 - Scenario (Correct: E)
+    {
+        "id": 20,
+        "question": "A 65-year-old man with type 2 diabetes mellitus is started on sitagliptin therapy. After 3 months, his HbA1c has improved, but he reports occasional headaches and nasal congestion. Which of the following best describes the mechanism of action of sitagliptin?",
+        "options": [
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Inhibition of GLP-1 receptor",
+            "Activation of glucagon-like peptide-1 (GLP-1) receptors",
+            "Inhibition of dipeptidyl peptidase-4 (DPP-4) to increase incretin levels",
+            "Stimulation of GLP-1 release from intestinal L-cells"
+        ],
+        "correct": 3,
+        "explanation": "Sitagliptin is a DPP-4 inhibitor that prevents the degradation of incretin hormones (GLP-1 and GIP), increasing their concentration. This enhances glucose-dependent insulin secretion and suppresses glucagon release."
+    },	
+		
+		
+		
+	
+    // ============================================================
+    // SCENARIO-BASED QUESTIONS (1, 2, 4, 5, 6, 9, 13, 14, 19, 20)
+    // ============================================================
+
+    // Q1 - Scenario (Correct: A)
+    {
+        "id": 21,
+        "question": "A 32-year-old woman with Cushing syndrome due to an adrenal adenoma is started on metyrapone therapy. After 4 weeks, her cortisol levels have decreased, but she develops hirsutism and acne. Which of the following best explains the mechanism of action of metyrapone and this adverse effect?",
+        "options": [
+            "Inhibition of 11β-hydroxylase leading to accumulation of androgen precursors",
+            "Inhibition of 17α-hydroxylase leading to decreased cortisol synthesis",
+            "Blockade of glucocorticoid receptors at target tissues",
+            "Stimulation of ACTH secretion from the pituitary",
+            "Inhibition of adrenal androgen synthesis"
+        ],
+        "correct": 0,
+        "explanation": "Metyrapone inhibits 11β-hydroxylase, blocking the final step of cortisol synthesis. This leads to accumulation of 11-deoxycortisol and adrenal androgen precursors, causing hirsutism and acne as adverse effects."
+    },
+
+    // Q2 - Scenario (Correct: D)
+    {
+        "id": 22,
+        "question": "A 55-year-old man with type 2 diabetes mellitus and chronic kidney disease (eGFR 35 mL/min) is started on metformin. After 3 days, he develops nausea, vomiting, and lethargy. Arterial blood gas shows metabolic acidosis with elevated lactate. Which of the following best explains the mechanism of metformin-induced lactic acidosis in this patient?",
+        "options": [
+            "Stimulation of gluconeogenesis in the liver",
+            "Inhibition of fatty acid oxidation in muscles",
+            "Activation of AMPK leading to increased lactate production",
+            "Accumulation of metformin due to reduced renal clearance, inhibiting mitochondrial complex I",
+            "Increased peripheral glucose uptake leading to lactate production"
+        ],
+        "correct": 3,
+        "explanation": "Metformin inhibits mitochondrial complex I, increasing lactate production. It is renally cleared, and accumulation in patients with impaired renal function can lead to life-threatening lactic acidosis."
+    },
+
+    // Q3 - Theory (Correct: D)
+    {
+        "id": 23,
+        "question": "Which of the following best describes the mechanism of action of mifepristone in the treatment of Cushing syndrome?",
+        "options": [
+            "Inhibition of ACTH secretion from the pituitary",
+            "Inhibition of cortisol synthesis in the adrenal cortex",
+            "Stimulation of cortisol metabolism in the liver",
+            "Competitive antagonism of glucocorticoid receptors at target tissues",
+            "Inhibition of CRH release from the hypothalamus"
+        ],
+        "correct": 3,
+        "explanation": "Mifepristone is a glucocorticoid receptor antagonist that blocks cortisol action at target tissues. It is used in Cushing syndrome when other treatments fail, but it does not lower cortisol levels."
+    },
+
+    // Q4 - Scenario (Correct: A)
+    {
+        "id": 24,
+        "question": "A 28-year-old woman with hyperprolactinemia and infertility is started on bromocriptine. After 8 weeks, her prolactin levels have normalized, and she has resumed menstruation. However, she reports nausea and dizziness upon standing. Which of the following best explains the mechanism of action of bromocriptine and these adverse effects?",
+        "options": [
+            "Stimulation of dopamine D2 receptors on lactotroph cells and peripheral vasodilation",
+            "Inhibition of dopamine receptors leading to increased prolactin secretion",
+            "Stimulation of serotonin receptors causing gastrointestinal side effects",
+            "Inhibition of estrogen production in the ovaries",
+            "Blockade of α-adrenergic receptors causing hypotension"
+        ],
+        "correct": 0,
+        "explanation": "Bromocriptine is a dopamine agonist that stimulates D2 receptors on lactotroph cells, inhibiting prolactin secretion. It also causes peripheral vasodilation by stimulating dopamine receptors, leading to orthostatic hypotension."
+    },
+
+    // Q5 - Scenario (Correct: D)
+    {
+        "id": 25,
+        "question": "A 60-year-old woman with Graves' disease is treated with radioactive iodine (131I). Three months later, she develops progressive fatigue, weight gain, and cold intolerance. Laboratory studies show elevated TSH and low free T4. Which of the following best explains the mechanism of action of radioactive iodine and this expected outcome?",
+        "options": [
+            "Inhibition of thyroid peroxidase enzyme",
+            "Blockade of TSH receptors on thyroid cells",
+            "Reduction of iodine uptake by thyroid cells",
+            "Destruction of thyroid follicular cells leading to hypothyroidism",
+            "Inhibition of thyroglobulin synthesis"
+        ],
+        "correct": 3,
+        "explanation": "Radioactive iodine (131I) is selectively taken up by thyroid follicular cells and emits beta particles that destroy the cells. Hypothyroidism is an expected outcome and the patient will require lifelong levothyroxine replacement."
+    },
+
+    // Q6 - Scenario (Correct: A)
+    {
+        "id": 26,
+        "question": "A 45-year-old man with acromegaly is started on pegvisomant therapy. After 6 months, his IGF-1 levels have normalized, but he develops elevated liver enzymes. Which of the following best describes the mechanism of action of pegvisomant in treating acromegaly?",
+        "options": [
+            "Competitive inhibition of growth hormone at the receptor level",
+            "Inhibition of GH secretion from the pituitary",
+            "Stimulation of somatostatin release from the hypothalamus",
+            "Inhibition of IGF-1 production in the liver",
+            "Blockade of GH-releasing hormone receptors"
+        ],
+        "correct": 0,
+        "explanation": "Pegvisomant is a GH receptor antagonist that competitively inhibits GH binding at the receptor level. It blocks peripheral GH action, reducing IGF-1 levels. Transaminase elevation is a known adverse effect requiring monitoring."
+    },
+
+    // Q7 - Theory (Correct: D)
+    {
+        "id": 27,
+        "question": "Which of the following best describes the mechanism of action of octreotide in the treatment of acromegaly?",
+        "options": [
+            "Inhibition of GH release by blocking GHRH receptors",
+            "Stimulation of GH secretion from the pituitary",
+            "Inhibition of IGF-1 production in the liver",
+            "Agonist action at somatostatin receptors (SSTR2 and SSTR5) on pituitary somatotroph cells",
+            "Blockade of GH receptors at target tissues"
+        ],
+        "correct": 3,
+        "explanation": "Octreotide is a somatostatin analog that binds to somatostatin receptors (especially SSTR2 and SSTR5) on pituitary somatotroph cells, inhibiting GH secretion. It is the first-line medical therapy for acromegaly."
+    },
+
+    // Q8 - Theory (Correct: A)
+    {
+        "id": 28,
+        "question": "Which of the following is the mechanism of action of spironolactone as an antiandrogen in the treatment of hirsutism?",
+        "options": [
+            "Competitive inhibition of androgen receptors at target tissues",
+            "Inhibition of 5α-reductase enzyme",
+            "Inhibition of adrenal androgen synthesis",
+            "Stimulation of sex hormone-binding globulin production",
+            "Inhibition of gonadotropin release from the pituitary"
+        ],
+        "correct": 0,
+        "explanation": "Spironolactone is an aldosterone antagonist that also has antiandrogenic properties. It competitively inhibits androgen receptors at target tissues, reducing the effects of androgens on hair follicles and sebaceous glands."
+    },
+
+    // Q9 - Scenario (Correct: C)
+    {
+        "id": 29,
+        "question": "A 50-year-old woman with type 2 diabetes mellitus is started on exenatide therapy. After 3 months, she reports significant weight loss and improved glycemic control, but she also complains of nausea and occasional vomiting. Which of the following best describes the mechanism of action of exenatide?",
+        "options": [
+            "Inhibition of DPP-4 to increase incretin levels",
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Agonist action at GLP-1 receptors",
+            "Inhibition of glucagon secretion from alpha cells",
+            "Delayed gastric emptying"
+        ],
+        "correct": 2,
+        "explanation": "Exenatide is a GLP-1 receptor agonist that enhances glucose-dependent insulin secretion, suppresses glucagon release, and delays gastric emptying. These actions improve glycemic control and promote weight loss."
+    },
+
+    // Q10 - Theory (Correct: C)
+    {
+        "id": 30,
+        "question": "Which of the following is the mechanism of action of propranolol in the management of hyperthyroidism symptoms?",
+        "options": [
+            "Inhibition of thyroid hormone synthesis",
+            "Inhibition of T4 to T3 conversion",
+            "Non-selective β-adrenergic receptor blockade",
+            "Reduction of TSH secretion from the pituitary",
+            "Stimulation of thyroid hormone metabolism"
+        ],
+        "correct": 2,
+        "explanation": "Propranolol is a non-selective β-blocker that blocks peripheral β-adrenergic receptors, controlling the sympathetic symptoms of hyperthyroidism such as tachycardia, tremors, and anxiety. It does not affect thyroid hormone levels."
+    },
+
+    // Q11 - Theory (Correct: E)
+    {
+        "id": 31,
+        "question": "Which of the following describes the mechanism of action of clomiphene citrate in the treatment of female infertility?",
+        "options": [
+            "Stimulation of FSH and LH release from the pituitary",
+            "Inhibition of estrogen production in the ovaries",
+            "Agonist action at estrogen receptors",
+            "Inhibition of gonadotropin-releasing hormone",
+            "Selective estrogen receptor modulator (SERM) that increases gonadotropin secretion"
+        ],
+        "correct": 4,
+        "explanation": "Clomiphene is a SERM that acts as an estrogen antagonist at the hypothalamus, increasing GnRH secretion. This leads to increased FSH and LH release, stimulating ovulation in infertile women."
+    },
+
+    // Q12 - Theory (Correct: B)
+    {
+        "id": 32,
+        "question": "Which of the following is the mechanism of action of gonadotropin-releasing hormone (GnRH) analogs in the treatment of prostate cancer?",
+        "options": [
+            "Stimulation of gonadotropin release",
+            "Downregulation of GnRH receptors leading to suppressed gonadotropin secretion",
+            "Blockade of androgen receptors",
+            "Inhibition of 5α-reductase",
+            "Stimulation of estrogen production"
+        ],
+        "correct": 1,
+        "explanation": "Continuous administration of GnRH analogs causes downregulation of GnRH receptors in the pituitary, leading to decreased FSH and LH secretion. This reduces testosterone production, providing androgen deprivation therapy for prostate cancer."
+    },
+
+    // Q13 - Scenario (Correct: E)
+    {
+        "id": 33,
+        "question": "A 35-year-old man with hypogonadism is started on testosterone replacement therapy. After 3 months, he develops polycythemia and sleep apnea. Which of the following best describes the mechanism of action of testosterone and these adverse effects?",
+        "options": [
+            "Stimulation of gonadotropin release from the pituitary",
+            "Inhibition of erythropoietin production",
+            "Blockade of androgen receptors",
+            "Stimulation of 5α-reductase enzyme",
+            "Androgen receptor stimulation leading to increased erythropoiesis and muscle relaxation"
+        ],
+        "correct": 4,
+        "explanation": "Testosterone stimulates androgen receptors, leading to increased erythropoiesis (causing polycythemia) and relaxation of upper airway muscles (contributing to sleep apnea). These are dose-dependent adverse effects requiring monitoring."
+    },
+
+    // Q14 - Scenario (Correct: C)
+    {
+        "id": 34,
+        "question": "A 28-year-old woman with polycystic ovary syndrome and hirsutism is started on cyproterone acetate. After 6 months, her hirsutism has improved, but she develops irregular menstrual bleeding. Which of the following best describes the mechanism of action of cyproterone acetate?",
+        "options": [
+            "Inhibition of adrenal androgen synthesis",
+            "Stimulation of 5α-reductase enzyme",
+            "Competitive inhibition of androgen receptors",
+            "Inhibition of gonadotropin release",
+            "Stimulation of estrogen production"
+        ],
+        "correct": 2,
+        "explanation": "Cyproterone acetate is a progestin with potent antiandrogenic properties. It competitively inhibits androgen receptors at target tissues, reducing the effects of androgens on hair follicles and sebaceous glands."
+    },
+
+    // Q15 - Theory (Correct: B)
+    {
+        "id": 35,
+        "question": "Which of the following describes the mechanism of action of finasteride in the treatment of benign prostatic hyperplasia?",
+        "options": [
+            "Blockade of androgen receptors",
+            "Inhibition of 5α-reductase type 2 enzyme",
+            "Inhibition of gonadotropin release",
+            "Stimulation of estrogen production",
+            "Inhibition of α-adrenergic receptors"
+        ],
+        "correct": 1,
+        "explanation": "Finasteride is a 5α-reductase type 2 inhibitor that prevents the conversion of testosterone to dihydrotestosterone (DHT). Reduced DHT levels lead to decreased prostate size and improvement in BPH symptoms."
+    },
+
+    // Q16 - Theory (Correct: B)
+    {
+        "id": 36,
+        "question": "Which of the following is the mechanism of action of oral contraceptive pills in preventing ovulation?",
+        "options": [
+            "Inhibition of GnRH release from the hypothalamus",
+            "Suppression of FSH and LH secretion through negative feedback",
+            "Blockade of progesterone receptors",
+            "Inhibition of implantation",
+            "Thickening of cervical mucus"
+        ],
+        "correct": 1,
+        "explanation": "Oral contraceptives contain estrogen and progestin that provide negative feedback on the hypothalamus and pituitary, suppressing FSH and LH secretion. This prevents follicular development and ovulation."
+    },
+
+    // Q17 - Theory (Correct: B)
+    {
+        "id": 37,
+        "question": "Which of the following describes the mechanism of action of danazol in the treatment of endometriosis?",
+        "options": [
+            "Stimulation of estrogen production",
+            "Suppression of gonadotropin secretion and creation of a pseudo-menopausal state",
+            "Blockade of progesterone receptors",
+            "Inhibition of prostaglandin synthesis",
+            "Stimulation of immune response"
+        ],
+        "correct": 1,
+        "explanation": "Danazol is a synthetic androgen that suppresses gonadotropin secretion, creating a hypoestrogenic state. This causes endometrial atrophy and reduces symptoms of endometriosis. It is less commonly used now due to side effects."
+    },
+
+    // Q18 - Theory (Correct: E)
+    {
+        "id": 38,
+        "question": "Which of the following is the mechanism of action of mifepristone as an abortifacient?",
+        "options": [
+            "Inhibition of progesterone synthesis",
+            "Stimulation of uterine contractions",
+            "Inhibition of implantation",
+            "Blockade of estrogen receptors",
+            "Competitive inhibition of progesterone receptors at the decidua"
+        ],
+        "correct": 4,
+        "explanation": "Mifepristone is a progesterone receptor antagonist that blocks progesterone action at the decidua, causing decidual breakdown and detachment of the embryo. It is used in medical termination of pregnancy with misoprostol."
+    },
+
+    // Q19 - Scenario (Correct: C)
+    {
+        "id": 39,
+        "question": "A 32-year-old woman with a history of breast cancer is started on tamoxifen therapy. After 6 months, she reports hot flashes and vaginal dryness. Which of the following best describes the mechanism of action of tamoxifen in breast cancer treatment?",
+        "options": [
+            "Inhibition of aromatase enzyme",
+            "Stimulation of estrogen production",
+            "Selective estrogen receptor modulator (SERM) with antagonist effects in breast tissue",
+            "Blockade of HER2 receptors",
+            "Inhibition of progesterone receptors"
+        ],
+        "correct": 2,
+        "explanation": "Tamoxifen is a SERM that acts as an estrogen antagonist in breast tissue, blocking the growth-promoting effects of estrogen on breast cancer cells. It has estrogenic effects in other tissues, causing hot flashes and vaginal dryness."
+    },
+
+    // Q20 - Scenario (Correct: E)
+    {
+        "id": 40,
+        "question": "A 55-year-old man with benign prostatic hyperplasia is started on dutasteride therapy. After 6 months, he reports improvement in urinary symptoms but notices decreased libido and erectile dysfunction. Which of the following best describes the mechanism of action of dutasteride?",
+        "options": [
+            "Blockade of α-adrenergic receptors",
+            "Inhibition of androgen receptors",
+            "Inhibition of 5α-reductase type 2 only",
+            "Stimulation of gonadotropin release",
+            "Inhibition of both 5α-reductase type 1 and type 2 enzymes"
+        ],
+        "correct": 4,
+        "explanation": "Dutasteride inhibits both type 1 and type 2 5α-reductase enzymes, more potently reducing DHT levels than finasteride. It causes significant reduction in prostate size but has dose-related sexual adverse effects."
+    },	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+    // ============================================================
+    // SCENARIO-BASED QUESTIONS (1, 2, 4, 5, 6, 9, 13, 14, 19, 20)
+    // ============================================================
+
+    // Q1 - Scenario (Correct: A)
+    {
+        "id": 41,
+        "question": "A 45-year-old woman with type 2 diabetes mellitus and obesity is started on liraglutide therapy. After 4 months, she reports significant weight loss and improved glycemic control. However, she complains of persistent nausea and occasional vomiting. Which of the following best describes the mechanism of action of liraglutide?",
+        "options": [
+            "Agonist action at GLP-1 receptors with delayed gastric emptying and increased satiety",
+            "Inhibition of DPP-4 enzyme to increase endogenous incretin levels",
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Inhibition of glucagon release from alpha cells",
+            "Activation of PPAR-gamma receptors"
+        ],
+        "correct": 0,
+        "explanation": "Liraglutide is a GLP-1 receptor agonist that enhances glucose-dependent insulin secretion, suppresses glucagon release, delays gastric emptying, and promotes satiety through central mechanisms. Nausea is a common dose-related side effect."
+    },
+
+    // Q2 - Scenario (Correct: D)
+    {
+        "id": 42,
+        "question": "A 55-year-old man with type 2 diabetes mellitus and coronary artery disease is started on pioglitazone. After 6 months, he develops ankle edema and weight gain. His ejection fraction is normal. Which of the following best explains the mechanism of action of pioglitazone and this adverse effect?",
+        "options": [
+            "Stimulation of insulin secretion causing fluid retention",
+            "Inhibition of renal sodium excretion",
+            "Activation of PPAR-alpha receptors",
+            "Activation of PPAR-gamma receptors leading to fluid retention and increased plasma volume",
+            "Stimulation of aldosterone secretion"
+        ],
+        "correct": 3,
+        "explanation": "Pioglitazone activates PPAR-gamma receptors, increasing insulin sensitivity. Fluid retention and edema occur due to increased sodium and water reabsorption in the collecting duct, mediated by PPAR-gamma activation in the kidney."
+    },
+
+    // Q3 - Theory (Correct: D)
+    {
+        "id": 43,
+        "question": "Which of the following best describes the mechanism of action of metformin in reducing hepatic glucose production?",
+        "options": [
+            "Inhibition of glycogen phosphorylase",
+            "Stimulation of insulin secretion",
+            "Activation of glucagon receptors",
+            "Activation of AMP-activated protein kinase (AMPK)",
+            "Inhibition of glucose-6-phosphatase"
+        ],
+        "correct": 3,
+        "explanation": "Metformin activates AMPK, which inhibits hepatic gluconeogenesis by phosphorylating and inactivating key enzymes. AMPK activation also increases fatty acid oxidation and reduces hepatic lipid accumulation."
+    },
+
+    // Q4 - Scenario (Correct: A)
+    {
+        "id": 44,
+        "question": "A 32-year-old woman with polycystic ovary syndrome and type 2 diabetes is started on metformin. After 3 months, she has resumed regular menstruation and her HbA1c has improved. Which of the following best explains the mechanism of metformin in restoring ovulation in PCOS?",
+        "options": [
+            "Reduction of insulin levels leading to decreased ovarian androgen production",
+            "Direct stimulation of ovarian follicle development",
+            "Inhibition of gonadotropin secretion",
+            "Stimulation of estrogen production",
+            "Blockade of androgen receptors in the ovaries"
+        ],
+        "correct": 0,
+        "explanation": "Metformin reduces insulin resistance, lowering circulating insulin levels. Reduced insulin leads to decreased ovarian androgen production and improved ovulatory function, making it beneficial in PCOS."
+    },
+
+    // Q5 - Scenario (Correct: D)
+    {
+        "id": 45,
+        "question": "A 60-year-old woman with type 2 diabetes mellitus is started on canagliflozin therapy. After 2 months, she reports significant weight loss and improved glycemic control. However, she develops recurrent urinary tract infections. Which of the following best describes the mechanism of action of canagliflozin?",
+        "options": [
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Activation of GLP-1 receptors",
+            "Inhibition of DPP-4 enzyme",
+            "Inhibition of SGLT2 in the proximal convoluted tubule",
+            "Inhibition of glucagon secretion"
+        ],
+        "correct": 3,
+        "explanation": "Canagliflozin is a SGLT2 inhibitor that blocks glucose reabsorption in the proximal tubule, increasing urinary glucose excretion. The resulting glycosuria promotes weight loss but increases the risk of urinary and genital infections."
+    },
+
+    // Q6 - Scenario (Correct: A)
+    {
+        "id": 46,
+        "question": "A 28-year-old woman with Graves' disease is treated with propylthiouracil. After 2 weeks, she develops fever, sore throat, and malaise. Complete blood count reveals agranulocytosis. Which of the following is the most appropriate immediate management and what is the mechanism of this adverse effect?",
+        "options": [
+            "Discontinue propylthiouracil; immune-mediated destruction of neutrophils",
+            "Continue propylthiouracil and add granulocyte colony-stimulating factor",
+            "Switch to methimazole and monitor CBC weekly",
+            "Add corticosteroids to suppress the immune reaction",
+            "Continue propylthiouracil with prophylactic antibiotics"
+        ],
+        "correct": 0,
+        "explanation": "Propylthiouracil can cause immune-mediated agranulocytosis, which is a medical emergency. The drug must be discontinued immediately, and broad-spectrum antibiotics should be started to prevent life-threatening infections."
+    },
+
+    // Q7 - Theory (Correct: D)
+    {
+        "id": 47,
+        "question": "Which of the following best describes the mechanism of action of radioactive iodine (131I) in the treatment of Graves' disease?",
+        "options": [
+            "Inhibition of thyroid peroxidase enzyme",
+            "Blockade of TSH receptors on thyroid cells",
+            "Reduction of iodine uptake by thyroid cells",
+            "Beta particle emission causing destruction of hyperactive thyroid follicular cells",
+            "Inhibition of thyroglobulin synthesis"
+        ],
+        "correct": 3,
+        "explanation": "Radioactive iodine (131I) is selectively taken up by thyroid follicular cells and emits beta particles that destroy the cells. It is a definitive treatment for Graves' disease, but often causes hypothyroidism."
+    },
+
+    // Q8 - Theory (Correct: A)
+    {
+        "id": 48,
+        "question": "Which of the following is the mechanism of action of Lugol's solution (iodine) in the preoperative preparation of patients with hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone release and reduction of thyroid vascularity",
+            "Inhibition of thyroid hormone synthesis",
+            "Destruction of thyroid follicular cells",
+            "Blockade of TSH receptors",
+            "Inhibition of iodine uptake by thyroid cells"
+        ],
+        "correct": 0,
+        "explanation": "Lugol's solution inhibits the release of preformed thyroid hormone and reduces vascularity of the thyroid gland. It is used preoperatively to decrease the risk of thyroid storm during thyroid surgery."
+    },
+
+    // Q9 - Scenario (Correct: C)
+    {
+        "id": 49,
+        "question": "A 42-year-old woman with hypothyroidism is on levothyroxine replacement therapy. She is also started on rifampin for tuberculosis. After 2 months, she develops fatigue and cold intolerance. Her TSH is elevated. Which of the following best explains the interaction between levothyroxine and rifampin?",
+        "options": [
+            "Rifampin inhibits levothyroxine absorption from the gut",
+            "Rifampin inhibits levothyroxine transport proteins",
+            "Rifampin induces hepatic metabolism of levothyroxine",
+            "Rifampin competes for thyroid hormone receptors",
+            "Rifampin increases renal clearance of levothyroxine"
+        ],
+        "correct": 2,
+        "explanation": "Rifampin is a potent inducer of hepatic microsomal enzymes (CYP3A4) that increases the metabolism of levothyroxine. Patients on levothyroxine require dose adjustment when starting or stopping rifampin."
+    },
+
+    // Q10 - Theory (Correct: C)
+    {
+        "id": 50,
+        "question": "Which of the following is the mechanism of action of β-blockers in the treatment of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone synthesis",
+            "Inhibition of T4 to T3 conversion",
+            "Blockade of peripheral β-adrenergic receptors to control symptoms",
+            "Reduction of TSH secretion from the pituitary",
+            "Stimulation of thyroid hormone metabolism"
+        ],
+        "correct": 2,
+        "explanation": "β-blockers such as propranolol block peripheral β-adrenergic receptors, controlling the sympathetic symptoms of hyperthyroidism such as tachycardia, tremors, and anxiety. They do not affect thyroid hormone levels."
+    },
+
+    // Q11 - Theory (Correct: E)
+    {
+        "id": 51,
+        "question": "Which of the following describes the mechanism of action of mifepristone in the treatment of Cushing syndrome?",
+        "options": [
+            "Inhibition of ACTH secretion from the pituitary",
+            "Inhibition of cortisol synthesis in the adrenal cortex",
+            "Stimulation of cortisol metabolism in the liver",
+            "Inhibition of CRH release from the hypothalamus",
+            "Competitive antagonism of glucocorticoid receptors at target tissues"
+        ],
+        "correct": 4,
+        "explanation": "Mifepristone is a glucocorticoid receptor antagonist that blocks cortisol action at target tissues. It is used in Cushing syndrome when other treatments fail, but it does not lower cortisol levels."
+    },
+
+    // Q12 - Theory (Correct: B)
+    {
+        "id": 52,
+        "question": "Which of the following is the mechanism of action of ketoconazole as a steroidogenesis inhibitor?",
+        "options": [
+            "Inhibition of 11β-hydroxylase only",
+            "Inhibition of multiple cytochrome P450 enzymes involved in steroid synthesis",
+            "Inhibition of 17α-hydroxylase only",
+            "Blockade of ACTH receptors",
+            "Inhibition of cholesterol side-chain cleavage enzyme"
+        ],
+        "correct": 1,
+        "explanation": "Ketoconazole inhibits several cytochrome P450 enzymes including 11β-hydroxylase, 17α-hydroxylase, and 20,22-desmolase, blocking adrenal and gonadal steroidogenesis. It is used in Cushing syndrome and prostate cancer."
+    },
+
+    // Q13 - Scenario (Correct: E)
+    {
+    "id": 53,
+    "question": "A 45-year-old woman with Cushing syndrome due to an adrenal adenoma is being treated with metyrapone. After 4 weeks, her cortisol levels have decreased, but she develops hirsutism and acne. Which of the following best explains the mechanism of action of metyrapone and this adverse effect?",
+    "options": [
+        "Inhibition of 11β-hydroxylase leading to accumulation of androgen precursors",
+        "Inhibition of 17α-hydroxylase leading to decreased cortisol synthesis",
+        "Blockade of glucocorticoid receptors at target tissues",
+        "Stimulation of ACTH secretion from the pituitary",
+        "Inhibition of adrenal androgen synthesis"
+    ],
+    "correct": 0,
+    "explanation": "Metyrapone inhibits 11β-hydroxylase, blocking the final step of cortisol synthesis. This leads to accumulation of 11-deoxycortisol and adrenal androgen precursors, causing hirsutism and acne as adverse effects."
+},
+
+    // Q14 - Scenario (Correct: C)
+    {
+        "id": 54,
+        "question": "A 65-year-old man with benign prostatic hyperplasia is started on tamsulosin therapy. After 1 week, he reports significant improvement in urinary symptoms but develops dizziness and orthostatic hypotension. Which of the following best describes the mechanism of action of tamsulosin?",
+        "options": [
+            "Inhibition of 5α-reductase enzyme",
+            "Blockade of androgen receptors",
+            "Selective α1A-adrenergic receptor blockade",
+            "Non-selective α-adrenergic receptor blockade",
+            "Inhibition of phosphodiesterase type 5"
+        ],
+        "correct": 2,
+        "explanation": "Tamsulosin is a selective α1A-adrenergic receptor antagonist that relaxes smooth muscle in the bladder neck and prostate. It has less effect on vascular α1 receptors, but can still cause dizziness and orthostatic hypotension."
+    },
+
+    // Q15 - Theory (Correct: B)
+    {
+        "id": 55,
+        "question": "Which of the following describes the mechanism of action of finasteride in the treatment of androgenic alopecia?",
+        "options": [
+            "Blockade of androgen receptors in hair follicles",
+            "Inhibition of 5α-reductase type 2 enzyme",
+            "Stimulation of hair follicle growth factors",
+            "Inhibition of dihydrotestosterone receptors",
+            "Stimulation of estrogen production"
+        ],
+        "correct": 1,
+        "explanation": "Finasteride inhibits 5α-reductase type 2, reducing the conversion of testosterone to dihydrotestosterone (DHT) in hair follicles. Lower DHT levels help prevent hair follicle miniaturization in androgenic alopecia."
+    },
+
+    // Q16 - Theory (Correct: B)
+    {
+        "id": 56,
+        "question": "Which of the following is the mechanism of action of clomiphene citrate in inducing ovulation?",
+        "options": [
+            "Stimulation of gonadotropin release from the pituitary",
+            "Selective estrogen receptor modulation (SERM) increasing GnRH secretion",
+            "Inhibition of estrogen production in the ovaries",
+            "Agonist action at estrogen receptors",
+            "Inhibition of progesterone receptors"
+        ],
+        "correct": 1,
+        "explanation": "Clomiphene acts as a SERM, blocking estrogen receptors at the hypothalamus. This reduces negative feedback, increasing GnRH secretion and subsequent FSH and LH release, stimulating ovulation."
+    },
+
+    // Q17 - Theory (Correct: B)
+    {
+        "id": 57,
+        "question": "Which of the following describes the mechanism of action of oxytocin in the management of postpartum hemorrhage?",
+        "options": [
+            "Inhibition of uterine contractions",
+            "Stimulation of uterine smooth muscle contraction",
+            "Blockade of prostaglandin receptors",
+            "Inhibition of fibrinogen synthesis",
+            "Stimulation of platelet aggregation"
+        ],
+        "correct": 1,
+        "explanation": "Oxytocin stimulates uterine smooth muscle contraction by increasing intracellular calcium through G protein-coupled receptors. It is the first-line drug for prevention and treatment of postpartum hemorrhage."
+    },
+
+    // Q18 - Theory (Correct: E)
+    {
+        "id": 58,
+        "question": "Which of the following best describes the mechanism of action of tamoxifen in the treatment of breast cancer?",
+        "options": [
+            "Inhibition of aromatase enzyme",
+            "Inhibition of HER2 receptors",
+            "Stimulation of estrogen production",
+            "Blockade of progesterone receptors",
+            "Selective estrogen receptor modulator (SERM) with antagonist effects in breast tissue"
+        ],
+        "correct": 4,
+        "explanation": "Tamoxifen is a SERM that acts as an estrogen antagonist in breast tissue, blocking the growth-promoting effects of estrogen on breast cancer cells. It has estrogenic effects in other tissues such as the endometrium and bone."
+    },
+
+    // Q19 - Scenario (Correct: C)
+    {
+        "id": 59,
+        "question": "A 40-year-old woman with a history of estrogen receptor-positive breast cancer is started on anastrozole therapy. After 6 months, she reports joint pain and stiffness. Which of the following best describes the mechanism of action of anastrozole and this adverse effect?",
+        "options": [
+            "Selective estrogen receptor modulation",
+            "Inhibition of HER2 receptors",
+            "Inhibition of aromatase enzyme reducing estrogen production",
+            "Blockade of progesterone receptors",
+            "Stimulation of estrogen production"
+        ],
+        "correct": 2,
+        "explanation": "Anastrozole is a non-steroidal aromatase inhibitor that blocks the conversion of androgens to estrogen. The resulting estrogen deprivation causes joint pain and stiffness, which is a common adverse effect of aromatase inhibitors."
+    },
+
+    // Q20 - Scenario (Correct: E)
+    {
+        "id": 60,
+        "question": "A 35-year-old woman with endometriosis is started on leuprolide therapy. After 3 months, she reports significant improvement in pelvic pain but develops hot flashes and vaginal dryness. Which of the following best describes the mechanism of action of leuprolide?",
+        "options": [
+            "Stimulation of gonadotropin release",
+            "Blockade of estrogen receptors",
+            "Inhibition of progesterone synthesis",
+            "Stimulation of endometrial apoptosis",
+            "GnRH agonist causing downregulation and suppression of gonadotropin secretion"
+        ],
+        "correct": 4,
+        "explanation": "Leuprolide is a GnRH agonist that initially stimulates then downregulates GnRH receptors, suppressing FSH and LH secretion. This leads to a hypoestrogenic state, which improves endometriosis symptoms but causes menopausal side effects."
+    },
+		
+		
+		
+		
+		
+	
+    // ============================================================
+    // SCENARIO-BASED QUESTIONS (1, 2, 4, 5, 6, 9, 13, 14, 19, 20)
+    // ============================================================
+
+    // Q1 - Scenario (Correct: A)
+    {
+        "id": 61,
+        "question": "A 55-year-old woman with type 2 diabetes mellitus and heart failure is started on dapagliflozin therapy. After 3 months, her HbA1c has improved, and she has lost 4 kg. However, she reports a urinary tract infection. Which of the following best describes the mechanism of action of dapagliflozin and its adverse effects?",
+        "options": [
+            "Inhibition of SGLT2 in the proximal tubule causing glycosuria and increased UTI risk",
+            "Activation of GLP-1 receptors causing weight loss and nausea",
+            "Inhibition of DPP-4 enzyme increasing incretin levels",
+            "Stimulation of insulin secretion causing weight gain",
+            "Inhibition of α-glucosidase enzymes causing carbohydrate malabsorption"
+        ],
+        "correct": 0,
+        "explanation": "Dapagliflozin inhibits SGLT2, reducing glucose reabsorption and increasing urinary glucose excretion. This promotes weight loss but increases the risk of urinary tract and genital infections due to glycosuria."
+    },
+
+    // Q2 - Scenario (Correct: D)
+    {
+        "id": 62,
+        "question": "A 45-year-old man with type 2 diabetes mellitus is started on semaglutide therapy. After 4 months, he reports significant weight loss and improved glycemic control. However, he complains of nausea and occasional vomiting. Which of the following best explains the mechanism of action of semaglutide and these adverse effects?",
+        "options": [
+            "Inhibition of DPP-4 enzyme causing increased incretin levels",
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Inhibition of glucagon release from alpha cells",
+            "Agonist action at GLP-1 receptors with delayed gastric emptying",
+            "Activation of PPAR-gamma receptors causing fluid retention"
+        ],
+        "correct": 3,
+        "explanation": "Semaglutide is a GLP-1 receptor agonist that enhances glucose-dependent insulin secretion, suppresses glucagon release, and delays gastric emptying. Nausea is a common dose-related adverse effect."
+    },
+
+    // Q3 - Theory (Correct: D)
+    {
+        "id": 63,
+        "question": "Which of the following best describes the mechanism of action of sulfonylureas in the treatment of type 2 diabetes mellitus?",
+        "options": [
+            "Activation of AMPK reducing hepatic glucose production",
+            "Stimulation of GLP-1 receptors increasing insulin secretion",
+            "Inhibition of α-glucosidase enzymes delaying carbohydrate absorption",
+            "Blockade of ATP-sensitive potassium channels stimulating insulin secretion",
+            "Activation of PPAR-gamma receptors increasing insulin sensitivity"
+        ],
+        "correct": 3,
+        "explanation": "Sulfonylureas block ATP-sensitive potassium channels on pancreatic beta cells, causing depolarization and calcium influx, which stimulates insulin secretion. They are effective but carry a risk of hypoglycemia."
+    },
+
+    // Q4 - Scenario (Correct: A)
+    {
+        "id": 64,
+        "question": "A 62-year-old woman with type 2 diabetes mellitus and osteoporosis is started on pioglitazone. After 6 months, her HbA1c has improved, but she reports ankle edema. Her physician is concerned about the risk of fractures. Which of the following best describes the mechanism of pioglitazone and its adverse effects on bone?",
+        "options": [
+            "PPAR-gamma activation leading to increased bone resorption and fluid retention",
+            "PPAR-alpha activation leading to decreased bone formation",
+            "Stimulation of insulin secretion causing weight gain and edema",
+            "Inhibition of osteoblast differentiation",
+            "Activation of RANKL increasing bone turnover"
+        ],
+        "correct": 0,
+        "explanation": "Pioglitazone activates PPAR-gamma, which promotes adipocyte differentiation at the expense of osteoblast differentiation, increasing bone resorption and fracture risk. Fluid retention causes edema."
+    },
+
+    // Q5 - Scenario (Correct: D)
+    {
+        "id": 65,
+        "question": "A 50-year-old man with type 2 diabetes mellitus is started on empagliflozin therapy. After 2 months, he reports significant weight loss and improved glycemic control. However, he develops a genital fungal infection. Which of the following best explains the mechanism of action of empagliflozin and this adverse effect?",
+        "options": [
+            "Inhibition of DPP-4 enzyme increasing incretin levels",
+            "Activation of GLP-1 receptors causing weight loss",
+            "Stimulation of insulin secretion causing hypoglycemia",
+            "Inhibition of SGLT2 causing glycosuria which promotes fungal growth",
+            "Inhibition of α-glucosidase enzymes causing carbohydrate malabsorption"
+        ],
+        "correct": 3,
+        "explanation": "Empagliflozin inhibits SGLT2, increasing urinary glucose excretion. The resulting glycosuria creates a favorable environment for fungal growth, increasing the risk of genital fungal infections."
+    },
+
+    // Q6 - Scenario (Correct: A)
+    {
+        "id": 66,
+        "question": "A 35-year-old woman with Graves' disease is treated with methimazole. After 4 weeks, she develops jaundice and dark urine. Liver function tests show elevated transaminases and bilirubin. Which of the following best describes the mechanism of methimazole and this adverse effect?",
+        "options": [
+            "Inhibition of thyroid peroxidase causing immune-mediated hepatotoxicity",
+            "Inhibition of T4 to T3 conversion causing liver damage",
+            "Stimulation of thyroid hormone synthesis causing oxidative stress",
+            "Blockade of TSH receptors causing hepatic inflammation",
+            "Inhibition of iodine uptake causing cholestasis"
+        ],
+        "correct": 0,
+        "explanation": "Methimazole inhibits thyroid peroxidase, blocking thyroid hormone synthesis. It can cause immune-mediated hepatotoxicity, presenting with jaundice and elevated liver enzymes. This requires discontinuation of the drug."
+    },
+
+    // Q7 - Theory (Correct: D)
+    {
+        "id": 67,
+        "question": "Which of the following best describes the mechanism of action of propylthiouracil (PTU) in the treatment of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone release only",
+            "Destruction of thyroid follicular cells",
+            "Blockade of TSH receptors on thyroid cells",
+            "Inhibition of thyroid peroxidase and peripheral conversion of T4 to T3",
+            "Inhibition of iodine uptake by the thyroid"
+        ],
+        "correct": 3,
+        "explanation": "Propylthiouracil inhibits thyroid peroxidase, blocking hormone synthesis, and also inhibits peripheral conversion of T4 to T3. This dual mechanism makes it useful in thyroid storm and severe hyperthyroidism."
+    },
+
+    // Q8 - Theory (Correct: A)
+    {
+        "id": 68,
+        "question": "Which of the following is the mechanism of action of potassium iodide in the treatment of hyperthyroidism?",
+        "options": [
+            "Inhibition of thyroid hormone release and reduction of thyroid vascularity",
+            "Inhibition of thyroid peroxidase enzyme",
+            "Destruction of thyroid follicular cells",
+            "Blockade of TSH receptors",
+            "Inhibition of iodine uptake by thyroid cells"
+        ],
+        "correct": 0,
+        "explanation": "Potassium iodide inhibits the release of preformed thyroid hormone and reduces thyroid vascularity. It is used in the preoperative preparation of hyperthyroid patients and in thyroid storm."
+    },
+
+    // Q9 - Scenario (Correct: C)
+    {
+        "id": 69,
+        "question": "A 48-year-old woman with hypothyroidism on levothyroxine therapy is started on calcium carbonate for osteoporosis. After 2 months, her TSH is elevated. Which of the following best explains the interaction between levothyroxine and calcium carbonate?",
+        "options": [
+            "Calcium carbonate increases levothyroxine metabolism",
+            "Calcium carbonate increases renal clearance of levothyroxine",
+            "Calcium carbonate reduces levothyroxine absorption from the gut",
+            "Calcium carbonate competes for thyroid hormone receptors",
+            "Calcium carbonate inhibits levothyroxine transport proteins"
+        ],
+        "correct": 2,
+        "explanation": "Calcium carbonate reduces the absorption of levothyroxine when taken together. They should be administered at least 4 hours apart to avoid this interaction and maintain adequate thyroid hormone replacement."
+    },
+
+    // Q10 - Theory (Correct: C)
+    {
+        "id": 70,
+        "question": "Which of the following describes the mechanism of action of desmopressin in the treatment of central diabetes insipidus?",
+        "options": [
+            "Stimulation of vasopressin release from the posterior pituitary",
+            "Inhibition of vasopressinase enzyme",
+            "Agonist action at V2 receptors in the renal collecting ducts",
+            "Activation of V1 receptors causing vasoconstriction",
+            "Inhibition of ADH metabolism in the liver"
+        ],
+        "correct": 2,
+        "explanation": "Desmopressin is a synthetic vasopressin analog that acts as a V2 receptor agonist in the renal collecting ducts, increasing water reabsorption. It is used in central diabetes insipidus to concentrate urine."
+    },
+
+    // Q11 - Theory (Correct: E)
+    {
+        "id": 71,
+        "question": "Which of the following describes the mechanism of action of glucagon in the emergency treatment of severe hypoglycemia?",
+        "options": [
+            "Stimulation of insulin release",
+            "Inhibition of glycogen phosphorylase",
+            "Stimulation of glucose uptake in peripheral tissues",
+            "Inhibition of glucagon receptors",
+            "Activation of hepatic glycogenolysis through cAMP"
+        ],
+        "correct": 4,
+        "explanation": "Glucagon activates hepatic glycogenolysis through G protein-coupled receptors and cAMP-mediated pathways, releasing glucose from the liver. It is used as emergency treatment for severe hypoglycemia in unconscious patients."
+    },
+
+    // Q12 - Theory (Correct: B)
+    {
+        "id": 72,
+        "question": "Which of the following best describes the mechanism of action of α-glucosidase inhibitors in the treatment of type 2 diabetes?",
+        "options": [
+            "Stimulation of insulin secretion",
+            "Delayed carbohydrate absorption by inhibiting intestinal enzymes",
+            "Activation of PPAR-gamma receptors",
+            "Inhibition of hepatic gluconeogenesis",
+            "Stimulation of glucose uptake in muscles"
+        ],
+        "correct": 1,
+        "explanation": "α-glucosidase inhibitors such as acarbose and miglitol competitively inhibit intestinal α-glucosidase enzymes, delaying carbohydrate absorption and reducing postprandial glucose spikes without causing hypoglycemia."
+    },
+
+    // Q13 - Scenario (Correct: E)
+    {
+        "id": 73,
+        "question": "A 55-year-old man with type 2 diabetes mellitus is started on glimepiride therapy. After 2 weeks, he develops hypoglycemia after skipping a meal. Which of the following best explains the mechanism of action of glimepiride and its risk of hypoglycemia?",
+        "options": [
+            "Inhibition of DPP-4 causing increased incretin levels",
+            "Activation of GLP-1 receptors causing delayed gastric emptying",
+            "Inhibition of α-glucosidase enzymes causing carbohydrate malabsorption",
+            "Inhibition of hepatic gluconeogenesis",
+            "Stimulation of insulin secretion through ATP-sensitive potassium channel blockade"
+        ],
+        "correct": 4,
+        "explanation": "Glimepiride blocks ATP-sensitive potassium channels on pancreatic beta cells, stimulating insulin secretion. This mechanism causes hypoglycemia if meals are skipped, especially in elderly or renally impaired patients."
+    },
+
+    // Q14 - Scenario (Correct: C)
+    {
+        "id": 74,
+        "question": "A 40-year-old woman with type 2 diabetes mellitus is started on sitagliptin therapy. After 3 months, she reports improvement in glycemic control but develops occasional headaches and nasal congestion. Which of the following best describes the mechanism of action of sitagliptin?",
+        "options": [
+            "Stimulation of GLP-1 release from intestinal L-cells",
+            "Agonist action at GLP-1 receptors",
+            "Inhibition of DPP-4 to increase endogenous incretin levels",
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Inhibition of glucagon secretion from alpha cells"
+        ],
+        "correct": 2,
+        "explanation": "Sitagliptin is a DPP-4 inhibitor that prevents the degradation of incretin hormones (GLP-1 and GIP). This increases their concentration, enhancing glucose-dependent insulin secretion and suppressing glucagon release."
+    },
+
+    // Q15 - Theory (Correct: B)
+    {
+        "id": 75,
+        "question": "Which of the following describes the mechanism of action of meglitinides (repaglinide) in the treatment of type 2 diabetes?",
+        "options": [
+            "Activation of AMPK reducing hepatic glucose production",
+            "Blockade of ATP-sensitive potassium channels stimulating insulin secretion",
+            "Inhibition of DPP-4 increasing incretin levels",
+            "Activation of PPAR-gamma receptors increasing insulin sensitivity",
+            "Inhibition of α-glucosidase enzymes delaying carbohydrate absorption"
+        ],
+        "correct": 1,
+        "explanation": "Meglitinides (repaglinide, nateglinide) bind to ATP-sensitive potassium channels on pancreatic beta cells, stimulating insulin secretion. They have a rapid onset and short duration, reducing postprandial glucose."
+    },
+
+    // Q16 - Theory (Correct: B)
+    {
+        "id": 76,
+        "question": "Which of the following best describes the mechanism of action of pramlintide in the treatment of diabetes?",
+        "options": [
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Agonist action at amylin receptors causing delayed gastric emptying and satiety",
+            "Inhibition of glucagon secretion only",
+            "Inhibition of DPP-4 increasing incretin levels",
+            "Activation of GLP-1 receptors"
+        ],
+        "correct": 1,
+        "explanation": "Pramlintide is a synthetic analog of amylin that acts at amylin receptors, delaying gastric emptying, suppressing glucagon secretion, and promoting satiety. It is used as adjunct therapy in type 1 and type 2 diabetes."
+    },
+
+    // Q17 - Theory (Correct: B)
+    {
+        "id": 77,
+        "question": "Which of the following describes the mechanism of action of bromocriptine in the treatment of type 2 diabetes?",
+        "options": [
+            "Stimulation of insulin secretion from pancreatic beta cells",
+            "Agonist action at dopamine D2 receptors improving insulin sensitivity",
+            "Inhibition of DPP-4 increasing incretin levels",
+            "Activation of GLP-1 receptors",
+            "Inhibition of glucagon secretion from alpha cells"
+        ],
+        "correct": 1,
+        "explanation": "Bromocriptine is a dopamine D2 receptor agonist that improves insulin sensitivity and reduces hepatic glucose production. It is used as adjunct therapy in type 2 diabetes through central dopaminergic mechanisms."
+    },
+
+    // Q18 - Theory (Correct: E)
+    {
+        "id": 78,
+        "question": "Which of the following best describes the mechanism of action of exenatide in the treatment of type 2 diabetes?",
+        "options": [
+            "Inhibition of DPP-4 increasing endogenous incretin levels",
+            "Stimulation of insulin secretion from pancreatic beta cells only",
+            "Inhibition of glucagon secretion only",
+            "Delayed gastric emptying only",
+            "GLP-1 receptor agonist with multiple actions including insulin secretion and satiety"
+        ],
+        "correct": 4,
+        "explanation": "Exenatide is a GLP-1 receptor agonist that enhances glucose-dependent insulin secretion, suppresses glucagon release, delays gastric emptying, and promotes satiety. These multiple actions improve glycemic control and promote weight loss."
+    },
+
+    // Q19 - Scenario (Correct: C)
+    {
+        "id": 79,
+        "question": "A 60-year-old man with type 2 diabetes mellitus and chronic kidney disease is started on insulin glargine. After 2 weeks, his blood glucose has improved, but he reports occasional hypoglycemic episodes. Which of the following best describes the mechanism of action of insulin glargine and its risk of hypoglycemia?",
+        "options": [
+            "Rapid-acting insulin with peak effect at 2-4 hours",
+            "Inhibition of hepatic glucose production",
+            "Long-acting insulin with flat time-action profile through precipitation at injection site",
+            "Stimulation of glucose uptake in peripheral tissues only",
+            "Inhibition of glucagon secretion from alpha cells"
+        ],
+        "correct": 2,
+        "explanation": "Insulin glargine is a long-acting insulin with a flat time-action profile due to precipitation at the injection site. It provides basal insulin coverage but carries a risk of hypoglycemia if the dose is excessive."
+    },
+
+    // Q20 - Scenario (Correct: E)
+    {
+        "id": 80,
+        "question": "A 35-year-old woman with type 1 diabetes mellitus is started on continuous subcutaneous insulin infusion (insulin pump) with insulin aspart. After 3 months, her HbA1c has improved, but she develops recurrent skin infections at the infusion site. Which of the following best describes the mechanism of action of insulin aspart?",
+        "options": [
+            "Long-acting insulin with gradual release",
+            "Inhibition of glucagon secretion",
+            "Stimulation of glucose uptake in muscles only",
+            "Inhibition of hepatic glucose production",
+            "Rapid-acting insulin analog with rapid dissociation from hexamers"
+        ],
+        "correct": 4,
+        "explanation": "Insulin aspart is a rapid-acting insulin analog with substitution of proline with aspartic acid, reducing hexamer formation and allowing rapid absorption. It provides meal-time insulin coverage but requires careful site rotation to prevent infections."
+    },	
+		
+		
+		
+		
+		
+		
+	
+    // ============================================================
+    // SCENARIO-BASED QUESTIONS (1, 2, 4, 5, 6, 9, 13, 14, 19, 20)
+    // ============================================================
+
+    // Q1 - Scenario (Correct: A)
+    {
+        "id": 81,
+        "question": "A 28-year-old woman with type 1 diabetes mellitus is started on insulin lispro therapy. She reports that her blood glucose levels are well-controlled, but she experiences hypoglycemia 1-2 hours after meals. Which of the following best describes the mechanism of action of insulin lispro and its time-action profile?",
+        "options": [
+            "Rapid-acting insulin analog with peak effect at 1-2 hours due to reduced hexamer formation",
+            "Short-acting regular insulin with peak effect at 2-4 hours",
+            "Intermediate-acting NPH insulin with peak effect at 4-8 hours",
+            "Long-acting insulin glargine with flat time-action profile",
+            "Premixed insulin with both rapid and intermediate components"
+        ],
+        "correct": 0,
+        "explanation": "Insulin lispro is a rapid-acting analog with amino acid substitutions that reduce hexamer formation, allowing rapid absorption. It peaks at 1-2 hours and is ideal for mealtime coverage."
+    },
+
+    // Q2 - Scenario (Correct: D)
+    {
+    "id": 82,
+    "question": "A 55-year-old woman with type 2 diabetes mellitus and obesity is started on liraglutide therapy. After 4 months, she reports significant weight loss and improved glycemic control. However, she complains of persistent nausea. Which of the following best describes the mechanism of action of liraglutide and this adverse effect?",
+    "options": [
+        "Inhibition of DPP-4 enzyme increasing endogenous incretin levels",
+        "Agonist action at GLP-1 receptors with delayed gastric emptying and increased satiety",
+        "Stimulation of insulin secretion from pancreatic beta cells only",
+        "Inhibition of glucagon release from alpha cells only",
+        "Activation of PPAR-gamma receptors increasing insulin sensitivity"
+    ],
+    "correct": 1,
+    "explanation": "Liraglutide is a GLP-1 receptor agonist that enhances glucose-dependent insulin secretion, suppresses glucagon release, delays gastric emptying, and promotes satiety through central mechanisms. Nausea is a common dose-related side effect."
+},
+
+    // Q3 - Theory (Correct: D)
+    {
+        "id": 83,
+        "question": "Which of the following best describes the mechanism of action of gabapentin in the treatment of neuropathic pain?",
+        "options": [
+            "Inhibition of serotonin and norepinephrine reuptake",
+            "Blockade of sodium channels",
+            "Agonist action at GABA receptors",
+            "Binding to α2-δ subunit of voltage-gated calcium channels",
+            "Inhibition of COX-2 enzyme"
+        ],
+        "correct": 3,
+        "explanation": "Gabapentin binds to the α2-δ subunit of voltage-gated calcium channels, reducing calcium influx and neurotransmitter release. It is used for neuropathic pain and as an adjunct in epilepsy."
+    },
+
+    // Q4 - Scenario (Correct: A)
+    {
+        "id": 84,
+        "question": "A 45-year-old woman with depression and chronic pain is started on duloxetine therapy. After 4 weeks, she reports improvement in both mood and pain. However, she complains of nausea and dry mouth. Which of the following best describes the mechanism of action of duloxetine?",
+        "options": [
+            "Inhibition of serotonin and norepinephrine reuptake (SNRI)",
+            "Selective serotonin reuptake inhibition (SSRI)",
+            "Norepinephrine reuptake inhibition only",
+            "Dopamine reuptake inhibition",
+            "Triple reuptake inhibition (serotonin, norepinephrine, dopamine)"
+        ],
+        "correct": 0,
+        "explanation": "Duloxetine is a serotonin-norepinephrine reuptake inhibitor (SNRI) that increases both serotonin and norepinephrine levels. This dual action provides antidepressant and analgesic effects for neuropathic pain."
+    },
+
+    // Q5 - Scenario (Correct: D)
+    {
+        "id": 85,
+        "question": "A 55-year-old man with type 2 diabetes mellitus and hypertension is started on lisinopril therapy. After 3 months, his blood pressure has improved, but he develops a persistent dry cough. Which of the following best explains the mechanism of action of lisinopril and this adverse effect?",
+        "options": [
+            "Blockade of calcium channels causing cough",
+            "Blockade of β-adrenergic receptors causing bronchospasm",
+            "Inhibition of angiotensin II receptors",
+            "Inhibition of ACE leading to increased bradykinin levels",
+            "Direct vasodilation causing cough"
+        ],
+        "correct": 3,
+        "explanation": "Lisinopril is an ACE inhibitor that reduces angiotensin II formation and increases bradykinin levels. Accumulation of bradykinin in the respiratory tract causes the characteristic dry cough."
+    },
+
+    // Q6 - Scenario (Correct: A)
+    {
+        "id": 86,
+        "question": "A 62-year-old woman with type 2 diabetes mellitus and heart failure with reduced ejection fraction is started on sacubitril/valsartan therapy. After 2 months, her symptoms have improved, but she develops hypotension. Which of the following best describes the mechanism of action of sacubitril/valsartan?",
+        "options": [
+            "Neprilysin inhibition (sacubitril) and angiotensin receptor blockade (valsartan)",
+            "ACE inhibition and angiotensin receptor blockade",
+            "Neprilysin inhibition alone",
+            "Angiotensin receptor blockade alone",
+            "Direct renin inhibition"
+        ],
+        "correct": 0,
+        "explanation": "Sacubitril/valsartan is a combination of neprilysin inhibitor and ARB. Neprilysin inhibition increases natriuretic peptides, while valsartan blocks angiotensin II, providing complementary benefits in heart failure."
+    },
+
+    // Q7 - Theory (Correct: D)
+    {
+        "id": 87,
+        "question": "Which of the following best describes the mechanism of action of carvedilol in the treatment of heart failure?",
+        "options": [
+            "Selective β1-receptor blockade only",
+            "α1-receptor blockade only",
+            "β2-receptor blockade only",
+            "Non-selective β-blockade with additional α1-blockade",
+            "Calcium channel blockade"
+        ],
+        "correct": 3,
+        "explanation": "Carvedilol is a non-selective β-blocker (β1 and β2) with additional α1-blocking properties. This combination reduces cardiac workload and provides vasodilatory effects in heart failure."
+    },
+
+    // Q8 - Theory (Correct: A)
+    {
+        "id": 88,
+        "question": "Which of the following is the mechanism of action of metoprolol in the treatment of hypertension and heart failure?",
+        "options": [
+            "Selective β1-adrenergic receptor blockade",
+            "Non-selective β-adrenergic receptor blockade",
+            "α1-adrenergic receptor blockade",
+            "Calcium channel blockade",
+            "ACE inhibition"
+        ],
+        "correct": 0,
+        "explanation": "Metoprolol is a cardioselective β1-blocker that reduces heart rate, contractility, and cardiac output. It is used in hypertension, heart failure, and angina."
+    },
+
+    // Q9 - Scenario (Correct: C)
+    {
+        "id": 89,
+        "question": "A 50-year-old man with hypertension and benign prostatic hyperplasia is started on doxazosin therapy. After 1 week, his blood pressure has improved, and he reports easier urination. However, he develops dizziness upon standing. Which of the following best describes the mechanism of action of doxazosin and this adverse effect?",
+        "options": [
+            "Selective α1A-receptor blockade causing vasodilation and orthostatic hypotension",
+            "Non-selective α-blockade with no vascular effects",
+            "α1-receptor blockade causing vasodilation and orthostatic hypotension",
+            "β-receptor blockade causing bradycardia",
+            "Calcium channel blockade causing peripheral vasodilation"
+        ],
+        "correct": 2,
+        "explanation": "Doxazosin is an α1-adrenergic receptor blocker that causes vasodilation, reducing blood pressure. Orthostatic hypotension is a common adverse effect, especially with initial dosing."
+    },
+
+    // Q10 - Theory (Correct: C)
+    {
+        "id": 90,
+        "question": "Which of the following describes the mechanism of action of hydrochlorothiazide in the treatment of hypertension?",
+        "options": [
+            "Inhibition of sodium reabsorption in the proximal tubule",
+            "Inhibition of sodium reabsorption in the loop of Henle",
+            "Inhibition of sodium reabsorption in the distal convoluted tubule",
+            "Inhibition of sodium reabsorption in the collecting duct",
+            "Inhibition of carbonic anhydrase"
+        ],
+        "correct": 2,
+        "explanation": "Hydrochlorothiazide inhibits the sodium-chloride cotransporter in the distal convoluted tubule, reducing sodium reabsorption and promoting diuresis. It is a first-line antihypertensive."
+    },
+
+    // Q11 - Theory (Correct: E)
+    {
+        "id": 91,
+        "question": "Which of the following best describes the mechanism of action of eplerenone in the treatment of hypertension and heart failure?",
+        "options": [
+            "Inhibition of ACE enzyme",
+            "Blockade of angiotensin II receptors",
+            "Inhibition of sodium reabsorption in the proximal tubule",
+            "Calcium channel blockade",
+            "Selective aldosterone receptor antagonist"
+        ],
+        "correct": 4,
+        "explanation": "Eplerenone is a selective aldosterone receptor antagonist that blocks aldosterone action in the distal tubule. It reduces sodium reabsorption and potassium excretion, providing benefits in heart failure and hypertension."
+    },
+
+    // Q12 - Theory (Correct: B)
+    {
+        "id": 92,
+        "question": "Which of the following describes the mechanism of action of losartan in the treatment of hypertension and diabetic nephropathy?",
+        "options": [
+            "Inhibition of ACE enzyme",
+            "Blockade of angiotensin II AT1 receptors",
+            "Inhibition of renin release",
+            "Calcium channel blockade",
+            "Inhibition of aldosterone synthesis"
+        ],
+        "correct": 1,
+        "explanation": "Losartan is an angiotensin II receptor blocker (ARB) that selectively blocks AT1 receptors, preventing angiotensin II-mediated vasoconstriction and aldosterone release. It is renoprotective in diabetic nephropathy."
+    },
+
+    // Q13 - Scenario (Correct: E)
+    {
+        "id": 93,
+        "question": "A 58-year-old woman with heart failure with preserved ejection fraction is started on spironolactone therapy. After 2 months, her symptoms have improved, but she develops hyperkalemia. Which of the following best describes the mechanism of action of spironolactone and this adverse effect?",
+        "options": [
+            "Inhibition of sodium reabsorption in the proximal tubule",
+            "Inhibition of ACE enzyme",
+            "Blockade of angiotensin II receptors",
+            "Stimulation of potassium excretion",
+            "Competitive aldosterone receptor antagonism causing potassium retention"
+        ],
+        "correct": 4,
+        "explanation": "Spironolactone is an aldosterone antagonist that blocks potassium excretion in the distal tubule. This causes potassium retention, increasing the risk of hyperkalemia, especially with concomitant ACE inhibitors."
+    },
+
+    // Q14 - Scenario (Correct: C)
+    {
+        "id": 94,
+        "question": "A 65-year-old man with hypertension and angina is started on amlodipine therapy. After 1 month, his blood pressure has improved, and his angina episodes have decreased. However, he reports ankle edema. Which of the following best describes the mechanism of action of amlodipine and this adverse effect?",
+        "options": [
+            "Blockade of cardiac calcium channels causing peripheral edema",
+            "Vasodilation of arterioles causing fluid retention",
+            "Blockade of L-type calcium channels in vascular smooth muscle causing vasodilation and edema",
+            "Inhibition of ACE causing vasodilation",
+            "β-blockade causing peripheral vasoconstriction"
+        ],
+        "correct": 2,
+        "explanation": "Amlodipine is a dihydropyridine calcium channel blocker that blocks L-type calcium channels in vascular smooth muscle, causing vasodilation. Ankle edema occurs due to increased capillary hydrostatic pressure."
+    },
+
+    // Q15 - Theory (Correct: B)
+    {
+        "id": 95,
+        "question": "Which of the following describes the mechanism of action of verapamil in the treatment of hypertension and arrhythmias?",
+        "options": [
+            "Blockade of L-type calcium channels in vascular smooth muscle only",
+            "Blockade of L-type calcium channels in cardiac and vascular smooth muscle",
+            "Blockade of sodium channels in cardiac muscle",
+            "Blockade of potassium channels in cardiac muscle",
+            "β-blockade causing negative chronotropy"
+        ],
+        "correct": 1,
+        "explanation": "Verapamil blocks L-type calcium channels in both cardiac and vascular smooth muscle. It reduces heart rate, contractility, and vascular resistance, making it useful for hypertension, angina, and arrhythmias."
+    },
+
+    // Q16 - Theory (Correct: B)
+    {
+        "id": 96,
+        "question": "Which of the following best describes the mechanism of action of diltiazem in the treatment of hypertension and angina?",
+        "options": [
+            "Blockade of L-type calcium channels in vascular smooth muscle only",
+            "Blockade of L-type calcium channels in cardiac and vascular smooth muscle",
+            "Blockade of sodium channels in cardiac muscle",
+            "Blockade of potassium channels in cardiac muscle",
+            "β-blockade causing negative chronotropy"
+        ],
+        "correct": 1,
+        "explanation": "Diltiazem is a non-dihydropyridine calcium channel blocker that blocks L-type calcium channels in both cardiac and vascular smooth muscle. It reduces heart rate and vascular resistance."
+    },
+
+    // Q17 - Theory (Correct: B)
+    {
+        "id": 97,
+        "question": "Which of the following describes the mechanism of action of clonidine in the treatment of hypertension?",
+        "options": [
+            "Peripheral α1-receptor blockade",
+            "Central α2-adrenergic receptor agonism",
+            "Peripheral β-receptor blockade",
+            "Calcium channel blockade",
+            "ACE inhibition"
+        ],
+        "correct": 1,
+        "explanation": "Clonidine is a central α2-adrenergic agonist that reduces sympathetic outflow from the brainstem, decreasing peripheral vascular resistance and heart rate. It is used in resistant hypertension."
+    },
+
+    // Q18 - Theory (Correct: E)
+    {
+        "id": 98,
+        "question": "Which of the following best describes the mechanism of action of minoxidil in the treatment of severe hypertension?",
+        "options": [
+            "Central α2-receptor agonism",
+            "Peripheral α1-receptor blockade",
+            "β-receptor blockade",
+            "Calcium channel blockade",
+            "Opening of ATP-sensitive potassium channels causing vasodilation"
+        ],
+        "correct": 4,
+        "explanation": "Minoxidil opens ATP-sensitive potassium channels in vascular smooth muscle, causing hyperpolarization and vasodilation. It is a potent vasodilator used in resistant hypertension but requires concomitant β-blockers and diuretics."
+    },
+
+    // Q19 - Scenario (Correct: C)
+    {
+        "id": 99,
+        "question": "A 55-year-old man with hypertension and heart failure is started on hydralazine and isosorbide dinitrate therapy. After 3 months, his symptoms have improved, but he develops headache and dizziness. Which of the following best describes the mechanism of action of hydralazine and these adverse effects?",
+        "options": [
+            "Blockade of calcium channels causing vasodilation",
+            "Opening of potassium channels causing hypotension",
+            "Direct arterial vasodilation through unknown mechanisms causing headache",
+            "Blockade of α1-receptors causing orthostatic hypotension",
+            "Inhibition of phosphodiesterase type 5 causing vasodilation"
+        ],
+        "correct": 2,
+        "explanation": "Hydralazine is a direct arterial vasodilator that reduces afterload. Headache and dizziness are common adverse effects due to vasodilation. It is used with isosorbide dinitrate in heart failure."
+    },
+
+    // Q20 - Scenario (Correct: E)
+    {
+        "id": 100,
+        "question": "A 70-year-old man with hypertension and benign prostatic hyperplasia is started on tamsulosin therapy. After 2 weeks, his urinary symptoms have improved, but he reports retrograde ejaculation. Which of the following best describes the mechanism of action of tamsulosin and this adverse effect?",
+        "options": [
+            "Non-selective α-blockade causing ejaculatory dysfunction",
+            "β3-adrenergic receptor agonism",
+            "5α-reductase inhibition causing decreased semen volume",
+            "Androgen receptor blockade",
+            "Selective α1A-receptor blockade causing relaxation of bladder neck and prostate"
+        ],
+        "correct": 4,
+        "explanation": "Tamsulosin is a selective α1A-adrenergic receptor blocker that relaxes smooth muscle in the bladder neck and prostate. Retrograde ejaculation is a class effect due to relaxation of the internal urethral sphincter."
+    }
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+    ];
+
+    // ============================================================
+    // RENDERING ENGINE — DO NOT EDIT BELOW THIS LINE
+    // ============================================================
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let submitted = false;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percentage = questions.length ? (answered / questions.length) * 100 : 0;
+        document.getElementById('progressText').innerHTML = `${answered}/${questions.length} Answered`;
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    function renderScorePanel(correctCount = null) {
+        const container = document.getElementById('scorePanelContainer');
+        if (!submitted) {
+            container.classList.add('hidden-panel');
+            container.innerHTML = '';
+        } else {
+            const score = correctCount !== null ? correctCount : 0;
+            container.classList.remove('hidden-panel');
+            container.innerHTML = `
+                <div class="score-title"><i class="fas fa-chart-simple"></i> Score</div>
+                <div class="score-value">${score}/${questions.length}</div>
+            `;
+        }
+    }
+
+    function renderMCQs() {
+        if (!questions.length) {
+            document.getElementById('mcqContent').innerHTML = '<div style="text-align:center;padding:60px 20px;background:white;border-radius:24px;"><i class="fas fa-info-circle" style="font-size:3rem;color:#1ecbe1;"></i><p style="margin-top:20px;font-size:1.1rem;color:#15304c;">No MCQs loaded.</p><p style="margin-top:10px;color:#5a7d9a;">Paste your questions into the "questions" array.</p></div>';
+            return;
+        }
+
+        let html = '';
+        questions.forEach((q, idx) => {
+            const number = idx + 1;
+            const saved = userAnswers[idx];
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                let optionClass = 'option';
+                if (submitted) {
+                    if (optIdx === q.correct) optionClass += ' correct-option';
+                    else if (saved === optIdx && saved !== q.correct) optionClass += ' wrong-option';
+                    else if (saved === optIdx) optionClass += ' selected';
+                } else {
+                    if (saved === optIdx) optionClass += ' selected';
+                }
+                optionsHtml += `<div class="${optionClass}" data-q="${idx}" data-opt="${optIdx}">${String.fromCharCode(65+optIdx)}. ${escapeHtml(opt)}</div>`;
+            });
+            
+            let explClass = 'explanation-box';
+            let cardClass = '';
+            if (submitted) {
+                explClass += ' show';
+                if (saved === null) {
+                    cardClass = 'unanswered-ans';
+                } else if (saved === q.correct) {
+                    cardClass = 'correct-ans';
+                } else {
+                    cardClass = 'wrong-ans';
+                }
+            }
+            
+            html += `
+            <div class="mcq-card ${cardClass}" id="card-${idx}">
+                <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q${number}</div>
+                <div class="question-text">${escapeHtml(q.question)}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="${explClass}" id="exp-${idx}">
+                    <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+                    ${escapeHtml(q.explanation)}
+                </div>
+            </div>`;
+        });
+        
+        html += `<div class="submit-wrapper"><button id="submitBtn" class="primary-btn"><i class=""></i>Submit</button></div>`;
+        document.getElementById('mcqContent').innerHTML = html;
+        
+        const btn = document.getElementById('submitBtn');
+        if (btn) {
+            if (submitted) {
+                btn.innerHTML = '<i class=""></i>Submitted';
+                btn.classList.add('disabled-btn');
+                btn.disabled = true;
+            } else {
+                btn.onclick = function() { submitMCQs(); };
+            }
+        }
+        
+        if (!submitted) {
+            document.querySelectorAll('#mcqContent .option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    if (submitted) return;
+                    const qIdx = this.dataset.q;
+                    const optIdx = parseInt(this.dataset.opt);
+                    const parentOptions = this.parentElement.children;
+                    for (let el of parentOptions) {
+                        el.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    userAnswers[qIdx] = optIdx;
+                    updateProgress();
+                });
+            });
+        }
+    }
+
+    window.submitMCQs = function() {
+        if (submitted) return;
+        submitted = true;
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+        }
+        renderScorePanel(correctCount);
+        renderMCQs();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.onload = function() {
+        renderScorePanel();
+        renderMCQs();
+        updateProgress();
+    };
+</script>
+</body>
+</html>
